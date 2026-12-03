@@ -5,8 +5,8 @@
 }
 
 :root {
-  --white: #fcfcfc;
-  --black: #181818;
+  --white: #ffffff;
+  --black: #080808;
   --gray: #737373;
 }
 
@@ -20,7 +20,7 @@ html {
 body {
   margin: 0;
   font-family: "kings-caslon", serif;
-  font-size: 0.97rem;
+  font-size: 0.93rem;
   font-weight: 400;
   line-height: 1.3em;
   color: var(--black);
@@ -39,14 +39,14 @@ button {
 
 h1,
 h2 {
-  font-size: 0.97rem;
+  font-size: 0.93rem;
   font-weight: 400;
   line-height: 1.3em;
 }
 
 h3,
 .accordion-btn {
-  font-size: 0.87rem;
+  font-size: 0.82rem;
   font-weight: 400;
   font-style: italic;
   letter-spacing: 0.01rem;
@@ -54,7 +54,7 @@ h3,
 }
 
 .project_info p {
-  font-size: 0.87rem;
+  font-size: 0.82rem;
   line-height: 1.3em;
 }
 
@@ -196,7 +196,7 @@ header {
 
 .home_article figure[slider] .slider__img--active.horizontal {
   aspect-ratio: 5/4;
-  padding: 10dvh;
+  padding: 12dvh;
 }
 
 .home_article figure[slider] .slider__img--active.fullscreen {
@@ -262,42 +262,31 @@ header {
 
 .slider__captions {
   position: absolute;
-  top: 0;
+  top: 20px;
   right: 0;
-  padding: 20px;
+  padding: 0 20px;
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 20px;
-  white-space: nowrap;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 0 20px;
+  text-align:right;
   mix-blend-mode: difference;
   filter: invert(1);
+
 }
 
 .slider__captions figcaption {
-  overflow-x: scroll;
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-.slider__captions figcaption::-webkit-scrollbar {
-  display: none; /* Hide scrollbar for Chrome, Safari and Opera */
+  max-width:350px;
 }
 
 /*----- text article -----*/
 
 .with_caption {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: flex-start;
   padding: 0 20px;
-  margin-top: 20px;
   width: auto;
   position: absolute;
-  top: 0;
+  top: 20px;
   max-height: calc(100dvh - 80px);
   z-index: 2;
   overflow: scroll;
@@ -307,7 +296,7 @@ header {
 
 .with_caption_content {
   width: 100%;
-  max-width: 365px;
+  max-width: 350px;
   overflow: scroll;
   display: flex;
   flex-direction: column;
@@ -438,7 +427,7 @@ header {
 }
 
 .about_content li {
-  padding-bottom: 8px;
+  padding-bottom: 5px;
 }
 
 .indent {
@@ -446,22 +435,19 @@ header {
   padding-left: 24px;
 }
 
+#about, #contact {
+  scroll-margin-top: 20px;
+}
+
 /*------------ RESPONSIVE ------------*/
 
 @media only screen and (max-width: 1520px) {
-  h1,
-  h2,
-  p,
-  a,
-  li,
-  button,
-  .slider__captions {
-    font-size: 0.93rem;
-    line-height: 1.35em;
-  }
-
   .home_article figure[slider] .slider__img--active {
     padding: 10dvh;
+  }
+
+  .home_article figure[slider] .slider__img--active.horizontal {
+    padding: 15dvh;
   }
 
   .prev,
@@ -485,8 +471,7 @@ header {
 
   .menu {
     padding: 8px 0px;
-    border-bottom: 0.8px solid;
-    border-color: rgba(24, 24, 24, 0.7);
+    box-shadow: rgba(24, 24, 24, 0.7) 0 0.5px;
   }
 
   .home_project {
@@ -524,16 +509,29 @@ header {
 
   .slider__captions {
     position: static;
-    margin: 0;
     padding: 8px 0;
     justify-content: space-between;
     flex-direction: row;
     width: 100%;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    text-align:left;
+  }
+
+  .slider__captions figcaption {
+    overflow-x: scroll;
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+    max-width:none;
+  }
+
+  .slider__captions figcaption::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome, Safari and Opera */
   }
 
   .with_caption {
-    margin-top: 0;
     padding: 8px 0 96px 0;
+    top: 0px;
   }
 
   .with_caption_content {
@@ -553,6 +551,10 @@ header {
 
   .about_content {
     padding: 12px;
+  }
+
+  #about, #contact {
+    scroll-margin-top: 48px;
   }
 }
 
@@ -624,9 +626,13 @@ header {
     max-width: 350px;
     min-width: 50%;
   }
+
+  #about, #contact {
+    scroll-margin-top: 44px;
+  }
 }
 
-@media only screen and (max-width: 450px) {
+@media only screen and (max-width: 500px) {
   header span {
     display: none;
   }
