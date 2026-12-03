@@ -452,7 +452,7 @@ header {
 
   .prev,
   .next {
-    font-size: 3rem;
+    font-size: 4rem;
   }
 }
 
@@ -596,7 +596,7 @@ header {
 
   .prev,
   .next {
-    font-size: 2.5rem;
+    font-size: 3.2rem;
     padding: 4px;
     top: auto;
     bottom: 0;
@@ -636,8 +636,9 @@ header {
   header span {
     display: none;
   }
+
   .prev,
   .next {
-    font-size: 1.8rem;
+    font-size: 2.5rem;
   }
 }
